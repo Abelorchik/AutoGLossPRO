@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGloss PRO | Офіційний Маркет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">⚡ AUTOGLOSS <span style="font-weight:300; color:var(--text-main);">PRO</span></div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="🔍 Пошук бренду або автотовару серед 150+ позицій...">
+        </div>
+        <nav>
+            <a href="index.html" class="active">Каталог</a>
+            <a href="info.html">Про нас & Доставка</a>
+            <a href="account.html">Кабінет</a>
+        </nav>
+        <div class="header-right">
+            <span id="welcome-user" style="margin-right:10px; font-size:0.85rem; color:var(--accent-color); font-weight:bold;"></span>
+            <button class="compare-btn-nav" onclick="toggleCompareModal(true)">📊 Порівняння (<span id="compare-count">0</span>)</button>
+            <button class="cart-btn" onclick="toggleCart(true)">🛒 Кошик <span class="cart-count" id="cart-count">0</span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AutoGloss Carbon Market</h1>
+            <p>Преміальна автохімія Koch Chemie, CarPro, Soft99 та слюсарний інструмент. Матриця на 150+ товарів.</p>
+            <div class="promo-badge">🔥 Промокод на 10% знижки: <span>CARBON10</span></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <aside class="filters carbon-glass">
+            <h3>Категорії товарів</h3>
+            <button class="filter-btn active" data-category="all">⚡ Всі товари (150+)</button>
+            <button class="filter-btn" data-category="koch">🧪 Koch Chemie</button>
+            <button class="filter-btn" data-category="carpro">💎 CarPro Кварц</button>
+            <button class="filter-btn" data-category="soft99">🇯🇵 Soft99 Воски</button>
+            <button class="filter-btn" data-category="detailing">🧽 Детайлінг мийка</button>
+            <button class="filter-btn" data-category="interior">🛋️ Хімчистка салону</button>
+            <button class="filter-btn" data-category="tools">🔧 Інструменти СТО</button>
+            <button class="filter-btn" data-category="consumables">⚙️ Витратні матеріали</button>
+            
+            <div style="margin-top:20px; border-top:1px solid var(--glass-border); padding-top:15px;">
+                <h4 style="margin-bottom:10px; color:var(--accent-color);">Фільтр за ціною</h4>
+                <input type="range" id="price-range" min="100" max="4000" value="4000" style="width:100%; accent-color:var(--accent-color);">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-top:5px;">
+                    <span>100 ₴</span>
+                    <span id="price-range-val" style="color:white; font-weight:bold;">4000 ₴</span>
+                </div>
+            </div>
+
+            <div style="margin-top:20px; border-top:1px solid var(--glass-border); padding-top:15px;">
+                <h4 style="margin-bottom:10px; color:var(--accent-color);">Сортування ціни</h4>
+                <select id="sort-select" class="form-input select-dark">
+                    <option value="default">За замовчуванням</option>
+                    <option value="price-asc">Ціна: від найдешевших</option>
+                    <option value="price-desc">Ціна: від найдорожчих</option>
+                    <option value="name-asc">Назва: А-Я</option>
+                </select>
+            </div>
+        </aside>
+
+        <main class="products-grid" id="products-container"></main>
+    </div>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content carbon-glass">
+            <span class="close-modal" onclick="toggleCart(false)">&times;</span>
+            <h2>Ваш Кошик замовлення</h2>
+            <div id="cart-items-list"></div>
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <input type="text" id="promo-input" placeholder="Промокод (CARBON10)" class="form-input">
+                <button class="buy-btn" onclick="applyPromo()">Застосувати</button>
+            </div>
+            <div class="total-price">До сплати: <span id="cart-total">0</span> ₴</div>
+            <form class="checkout-form" onsubmit="handleOrder(event)">
+                <input type="text" placeholder="Ваше ПІБ" required class="form-input" style="margin-bottom:10px;">
+                <input type="tel" placeholder="Контактний телефон" required class="form-input" style="margin-bottom:10px;">
+                <button type="submit" class="submit-btn">Оформити замовлення</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="compare-modal">
+        <div class="modal-content carbon-glass" style="max-width:900px; width:95%;">
+            <span class="close-modal" onclick="toggleCompareModal(false)">&times;</span>
+            <h2>📊 Порівняльна таблиця характеристик</h2>
+            <div id="compare-table-wrapper" style="overflow-x:auto; margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
